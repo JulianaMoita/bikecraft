@@ -1,0 +1,84 @@
+.seguros{
+  padding: 50px 150px;
+  background-color: #111111;
+}
+
+.seguros-titulo{
+  text-transform: lowercase;
+  color: #fff;
+  margin-bottom: 50px;
+}
+
+.seguros-tipos{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+}
+
+.seguros-tipos ul{
+  margin-bottom: 40px;
+}
+
+.prata, .ouro{
+  background-color: #000;
+  padding: 40px;
+  border-radius: 6px;
+}
+
+.prata h2:first-child{
+  color: #c6c6c6;
+  text-transform: uppercase;
+}
+
+.prata h2 span, .ouro h2 span{
+  color: #c6c6c6;
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.prata h2, .ouro h2{
+  color: #fff;
+}
+
+.prata-box-titulo, .ouro-box-titulo{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.prata li, .ouro li{
+  color: #fff;
+  list-style-image: url("/imgs/lista.svg");
+  font-size: 1.15rem;
+  margin-left: -20px;
+}
+
+.ouro h2:first-child{
+  color: #FFBB00;
+  text-transform: uppercase;
+}
+
+.prata-box-lista a{
+  display: inline-block;
+  background: #2E2E2E;
+  padding: 10px 20px;
+  border-radius: 4px;
+  color: #fff;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 1rem;
+}
+
+.ouro-box-lista a{
+  display: inline-block;
+  background: linear-gradient(#ffbf00, #f2a50c);
+  padding: 10px 20px;
+  border-radius: 4px;
+  color: #332200;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-weight: 500;
+  font-size: 1rem;
+}
+

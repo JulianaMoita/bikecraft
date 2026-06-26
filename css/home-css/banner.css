@@ -1,68 +1,107 @@
+/* ==========================================================================
+   SEÇÃO BANNER / HERO (Responsiva e BEM)
+   ========================================================================== */
+
 .banner {
-  background-color: #000;
-  padding: 50px 150px 0 150px;
+  background-color: var(--cor-12);
+  padding-top: 60px;
+  /* Não usamos overflow: hidden aqui para permitir o efeito do overshoot da imagem */
+}
+
+.banner-container {
   display: flex;
   align-items: center;
-  justify-content: center;
+  justify-content: space-between;
   gap: 80px;
 }
 
+.banner-conteudo {
+  flex: 1;
+  min-width: 320px;
+}
+
 .banner-conteudo h1 {
-  color: #fff;
-  margin-bottom: 30px;
+  color: var(--cor-0);
+  margin-bottom: 24px;
 }
 
 .banner-conteudo p {
-  color: #b2b2b2;
-  font-size: 24px;
-  margin-bottom: 30px;
+  color: var(--cor-txt-claro);
+  font-size: 1.5rem; /* 24px */
+  margin-bottom: 32px;
 }
 
 .banner-conteudo a {
+  /* Reutiliza o estilo do botão principal definido no global.css */
   display: inline-block;
-  background: linear-gradient(#ffbf00, #f2a50c);
-  padding: 20px;
+  padding: 16px 32px;
+  background: linear-gradient(to bottom, var(--cor-p1), var(--cor-p2));
   border-radius: 4px;
-  color: #332200;
-  text-decoration: none;
+  color: var(--cor-p3);
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1rem;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.banner-img {
-  margin-bottom: -120px;
+.banner-conteudo a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(242, 165, 12, 0.3);
+}
+
+.banner-imagem {
+  flex: 1;
+  margin-bottom: -120px; /* Efeito de sobreposição na seção de baixo */
+  position: relative;
+  z-index: 10;
+}
+
+.banner-imagem img {
   width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE DO BANNER
+   ========================================================================== */
+
+@media (max-width: 992px) {
+  .banner-container {
+    gap: 40px;
+  }
+  .banner-conteudo p {
+    font-size: 1.25rem; /* 20px */
+  }
 }
 
 @media (max-width: 768px) {
   .banner {
-    padding: 50px;
+    padding-top: 40px;
+  }
+  .banner-container {
     flex-direction: column;
+    text-align: center;
     gap: 40px;
   }
+  .banner-conteudo {
+    min-width: unset;
+  }
+  /* CORREÇÃO DO BUG DE ESPECIFICIDADE GLOBAL: Ajustado para escopo local */
   .banner-conteudo h1,
-  p {
-    margin-bottom: 15px;
-  }
   .banner-conteudo p {
-    font-size: 20px;
+    margin-bottom: 16px;
   }
-  .banner-conteudo a {
-    margin: 0;
-    padding: 10px 15px;
-  }
-  .banner-img img {
-    width: 100%;
+  .banner-imagem {
+    margin-bottom: -80px; /* Reduz a sobreposição em telas médias */
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 
 @media (max-width: 480px) {
-  .banner {
-    padding: 20px;
-    gap: 30px;
-  }
-  .banner-img {
-    margin-bottom: -60px;
+  .banner-imagem {
+    margin-bottom: -60px; /* Menor sobreposição em celulares */
   }
 }

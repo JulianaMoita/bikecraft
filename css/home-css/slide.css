@@ -1,60 +1,88 @@
-.slide{
-  padding: 230px 150px;
+/* ==========================================================================
+   SEÇÃO SLIDE / PRODUTOS (Responsiva e BEM)
+   ========================================================================== */
+
+.slide {
+  /* Compensação do margin-bottom negativo do banner (-120px) + espaçamento interno */
+  padding: 200px 0 120px 0;
+}
+
+/* CORREÇÃO DO BUG DE ESPECIFICIDADE GLOBAL: Escopo restrito à classe */
+.slide-titulo {
+  color: var(--cor-txt-escuro);
+  margin-bottom: 40px;
+  text-transform: lowercase;
+}
+
+/* Responsividade Automática com CSS Grid (Dispensa media queries para quebra de colunas) */
+.slide-conteudo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 40px;
+}
+
+.slide-item {
+  display: block;
+}
+
+.slide-item img {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  transition: transform 0.3s ease;
+}
+
+.slide-item:hover img {
+  transform: scale(1.02);
+}
+
+.slide-item h2 {
+  color: var(--cor-txt-escuro);
+  font-size: 1.5rem; /* 24px */
+  margin-top: 16px;
+  margin-bottom: 8px;
   display: flex;
-  flex-direction: column;
-  gap: 30px;
+  align-items: center;
 }
 
-.slide-titulo, h2{
-  color: #111;
+.slide-item h2::before {
+  content: "";
+  display: inline-block;
+  width: 12px;
+  height: 8px;
+  background-color: var(--cor-p1);
+  margin-right: 8px;
+  border-radius: 2px;
 }
 
-.slide-conteudo{
-  display: flex;
-  gap: 50px;
-}
-
-.slide-item p{
-  color: #595959;
-  font-size: 1rem;
+.slide-item p {
+  color: var(--cor-txt-principal);
+  font-size: 1.125rem; /* 18px */
   font-weight: 500;
 }
 
-.slide-item img{
-  width: 100%;
-}
+/* ==========================================================================
+   RESPONSIVIDADE DO SLIDE
+   ========================================================================== */
 
-.slide-item h2::before{
-  display: inline-block;
-  content: "";
-  width: 12px;
-  height: 8px;
-  background-color: #FFBB00;
-  vertical-align: middle;
-  margin-right: 5px;
-}
-
-@media (max-width: 768px){
-  .slide{
-    padding: 150px 50px;
+@media (max-width: 768px) {
+  .slide {
+    /* Ajuste de compensação devido ao banner imagem menor */
+    padding: 140px 0 80px 0;
   }
-  .slide-conteudo{
-    gap: 20px;
+  .slide-titulo {
+    margin-bottom: 30px;
   }
 }
 
-@media (max-width: 480px){
-  .slide{
-    padding: 100px 20px;
+@media (max-width: 480px) {
+  .slide {
+    padding: 100px 0 60px 0;
+  }
+  .slide-conteudo {
     gap: 30px;
   }
-  .slide-conteudo{
-    flex-direction: column;
-  }
-  .slide-item h2{
-    margin-bottom: 5px;
-  }
-  .slide-item p{
-    font-size: 18px;
+  .slide-item h2 {
+    font-size: 1.25rem;
   }
 }

@@ -1,30 +1,66 @@
-.logos{
-  padding: 230px 150px 150px 150px;
-  display: flex;
-  flex-direction: column;
-  gap: 50px;
+/* ==========================================================================
+   SEÇÃO LOGOS / PARCEIROS (Responsiva e BEM)
+   ========================================================================== */
+
+.logos {
+  /* Compensação do margin-bottom negativo da tecnologia (-120px) + espaçamento interno */
+  padding: 200px 0 120px 0;
+  background-color: var(--cor-0);
 }
 
-.logos-titulo{
+.logos-titulo {
   text-transform: lowercase;
+  margin-bottom: 40px;
+  color: var(--cor-txt-escuro);
 }
 
-.logos-box{
+.logos-box {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 60px;
-  place-content: space-between;
+  align-items: center;
 }
 
-@media (max-width: 768px){
-  .logos{
-    padding: 100px 20px;
+.logos-box img {
+  width: 100%;
+  max-width: 140px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+  /* Toque premium de design: logos em escala de cinza que ganham cor no hover */
+  filter: grayscale(100%);
+  opacity: 0.5;
+  transition: opacity 0.3s ease, filter 0.3s ease, transform 0.3s ease;
+}
+
+.logos-box img:hover {
+  filter: grayscale(0%);
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE DAS LOGOS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .logos {
+    padding: 120px 0 80px 0;
+  }
+  .logos-box {
+    grid-template-columns: repeat(2, 1fr);
     gap: 40px;
   }
-  .logos-box{
-    grid-template-columns: 1fr 1fr;
-    gap:50px;
-    place-content: center;
+  .logos-box img {
+    max-width: 120px;
   }
 }
 
+@media (max-width: 480px) {
+  .logos {
+    padding: 80px 0 60px 0;
+  }
+  .logos-box {
+    gap: 30px;
+  }
+}

@@ -1,84 +1,175 @@
-.seguros{
-  padding: 50px 150px;
-  background-color: #111111;
+/* ==========================================================================
+   SEÇÃO SEGUROS (Totalmente Responsiva e Unificada)
+   ========================================================================== */
+
+.seguros {
+  background-color: var(--cor-11);
+  padding: 80px 0;
 }
 
-.seguros-titulo{
+.seguros-titulo {
   text-transform: lowercase;
-  color: #fff;
-  margin-bottom: 50px;
+  color: var(--cor-0);
+  margin-bottom: 48px;
 }
 
-.seguros-tipos{
+/* Grid Flexível: Cria colunas que se adaptam e quebram de linha sozinhas */
+.seguros-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 50px;
+  grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+  gap: 40px;
 }
 
-.seguros-tipos ul{
-  margin-bottom: 40px;
-}
+/* ==========================================================================
+   ESTRUTURA UNIFICADA DO CARD (Padrão BEM e DRY)
+   ========================================================================== */
 
-.prata, .ouro{
-  background-color: #000;
+.seguro-card {
+  background-color: var(--cor-12);
   padding: 40px;
   border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid transparent;
+  transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
-.prata h2:first-child{
-  color: #c6c6c6;
-  text-transform: uppercase;
+.seguro-card:hover {
+  transform: translateY(-5px);
 }
 
-.prata h2 span, .ouro h2 span{
-  color: #c6c6c6;
+.seguro-card-titulo-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 32px;
+}
+
+.seguro-card-titulo-box h2 {
+  color: var(--cor-0);
+  font-size: 1.5rem; /* 24px */
+}
+
+/* Detalhes de preço */
+.seguro-card-titulo-box h2 span {
+  color: var(--cor-txt-claro);
   font-size: 1rem;
   font-weight: 400;
+  display: block;
+  text-align: right;
+  margin-top: 4px;
 }
 
-.prata h2, .ouro h2{
-  color: #fff;
-}
-
-.prata-box-titulo, .ouro-box-titulo{
+/* Lista de Benefícios */
+.seguro-card-lista-box {
   display: flex;
-  flex-direction: row;
+  flex-direction: column;
+  height: 100%;
   justify-content: space-between;
 }
 
-.prata li, .ouro li{
-  color: #fff;
-  list-style-image: url("/imgs/lista.svg");
-  font-size: 1.15rem;
-  margin-left: -20px;
+.seguro-card-lista-box ul {
+  margin-bottom: 40px;
 }
 
-.ouro h2:first-child{
-  color: #FFBB00;
-  text-transform: uppercase;
+.seguro-card-lista-box li {
+  color: var(--cor-0);
+  font-size: 1.125rem; /* 18px */
+  margin-bottom: 16px;
+  padding-left: 28px;
+  /* Usamos background-image relativo, que funciona perfeitamente localmente (dois cliques) e no servidor */
+  background-image: url("../../imgs/lista.svg");
+  background-repeat: no-repeat;
+  background-position: left center;
 }
 
-.prata-box-lista a{
-  display: inline-block;
-  background: #2E2E2E;
-  padding: 10px 20px;
+.seguro-card-lista-box li:last-child {
+  margin-bottom: 0;
+}
+
+/* Botão padrão do card */
+.seguro-card-lista-box a {
+  display: block;
+  text-align: center;
+  padding: 16px 24px;
   border-radius: 4px;
-  color: #fff;
-  text-decoration: none;
   text-transform: uppercase;
-  font-weight: 500;
+  font-weight: 600;
   font-size: 1rem;
+  transition: background-color 0.2s, transform 0.2s, box-shadow 0.2s;
 }
 
-.ouro-box-lista a{
-  display: inline-block;
-  background: linear-gradient(#ffbf00, #f2a50c);
-  padding: 10px 20px;
-  border-radius: 4px;
-  color: #332200;
-  text-decoration: none;
-  text-transform: uppercase;
-  font-weight: 500;
-  font-size: 1rem;
+/* ==========================================================================
+   VARIAÇÕES / MODIFICADORES (Apenas o que muda)
+   ========================================================================== */
+
+/* Estilos Específicos Prata */
+.seguro-card--prata:hover {
+  border-color: var(--cor-10);
 }
 
+.seguro-card--prata .seguro-card-titulo-box h2:first-child {
+  color: var(--cor-txt-claro);
+  text-transform: uppercase;
+}
+
+.seguro-card--prata .seguro-card-lista-box a {
+  background-color: var(--cor-10);
+  color: var(--cor-0);
+}
+
+.seguro-card--prata .seguro-card-lista-box a:hover {
+  background-color: var(--cor-txt-principal);
+}
+
+/* Estilos Específicos Ouro */
+.seguro-card--ouro:hover {
+  border-color: var(--cor-p1);
+}
+
+.seguro-card--ouro .seguro-card-titulo-box h2:first-child {
+  color: var(--cor-p1);
+  text-transform: uppercase;
+}
+
+.seguro-card--ouro .seguro-card-lista-box a {
+  background: linear-gradient(to bottom, var(--cor-p1), var(--cor-p2));
+  color: var(--cor-p3);
+}
+
+.seguro-card--ouro .seguro-card-lista-box a:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(242, 165, 12, 0.3);
+}
+
+/* ==========================================================================
+   RESPONSIVIDADE DO SEGUROS
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .seguros {
+    padding: 60px 0;
+  }
+  .seguros-titulo {
+    margin-bottom: 30px;
+  }
+  .seguros-grid {
+    gap: 30px;
+  }
+  .seguro-card {
+    padding: 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .seguro-card {
+    padding: 20px;
+  }
+  .seguro-card-titulo-box {
+    margin-bottom: 24px;
+  }
+  .seguro-card-lista-box ul {
+    margin-bottom: 30px;
+  }
+}

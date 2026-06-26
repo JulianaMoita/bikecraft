@@ -1,49 +1,110 @@
+/* ==========================================================================
+   1. DESIGN SYSTEM & VARIÁVEIS (Reutilizável em qualquer projeto)
+   ========================================================================== */
+:root {
+  /* Cores Principais */
+  --cor-p1: #ffbf00; /* Bikcraft Amarelo */
+  --cor-p2: #f2a50c; /* Bikcraft Amarelo Escuro */
+  --cor-p3: #332200; /* Texto sobre Amarelo */
+
+  /* Tons Neutros (Escuros) */
+  --cor-12: #000000;
+  --cor-11: #111111;
+  --cor-10: #2e2e2e;
+
+  /* Tons Neutros (Claros) */
+  --cor-2: #ededed;
+  --cor-1: #f7f7f7;
+  --cor-0: #ffffff;
+  
+  /* Cores de Texto e Suporte */
+  --cor-txt-principal: #595959;
+  --cor-txt-claro: #b2b2b2;
+  --cor-txt-escuro: #111111;
+
+  /* Tipografia */
+  --font-principal: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+}
+
+/* ==========================================================================
+   2. RESET CSS MODERNIZADO (Evita bugs de espaçamento nos navegadores)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box; /* Garante que padding e border não aumentem a largura dos elementos */
+  margin: 0;
+  padding: 0;
+}
+
 body {
-  padding: 0;
-  margin: 0;
-  background-color: #fff;
+  background-color: var(--cor-0);
+  font-family: var(--font-principal);
+  color: var(--cor-txt-principal);
+  -webkit-font-smoothing: antialiased;
 }
 
-h1,
-h2,
-h3,
-h4,
-a,
-p, li {
-  font-family:
-    system-ui,
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    Roboto,
-    Oxygen,
-    Ubuntu,
-    Cantarell,
-    "Open Sans",
-    "Helvetica Neue",
-    sans-serif;
-  padding: 0;
-  margin: 0;
+h1, h2, h3, h4, h5, h6 {
+  color: var(--cor-txt-escuro);
+  font-weight: bold;
 }
 
+p {
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+img {
+  max-width: 100%; /* Imagens fluidas e responsivas por padrão */
+  height: auto;
+  display: block;
+}
+
+/* ==========================================================================
+   3. CLASSES UTILITÁRIAS REUTILIZÁVEIS
+   ========================================================================== */
+   
+/* Container de Alinhamento Central */
+.container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+/* Tipografia Fluida para Título Principal (h1) */
 h1 {
-  font-size: 64px;
-  line-height: 68px;
+  font-size: clamp(2.5rem, 5vw, 4rem); /* Varia de 40px a 64px dependendo da largura da tela */
+  line-height: 1.1;
+  font-weight: 700;
 }
 
 h1 span {
-  color: #ffbf00;
+  color: var(--cor-p1);
 }
 
-@media (max-width: 768px) {
-  h1 {
-    font-size: 48px;
-    line-height: 52px;
-  }
-  h2 {
-    font-size: 20px;
-  }
-  p {
-    font-size: 18px;
-  }
+/* Estilo Base para Botões */
+.btn {
+  display: inline-block;
+  padding: 16px 32px;
+  background: linear-gradient(to bottom, var(--cor-p1), var(--cor-p2));
+  border-radius: 4px;
+  color: var(--cor-p3);
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(242, 165, 12, 0.3);
 }

@@ -55,8 +55,8 @@ Para fins de estudo e transparência do meu aprendizado, o repositório mantém 
 └── versao-original/      # 📂 BACKUP INTEGRAL DO MEU CÓDIGO ANTES DA REFATORAÇÃO
 ```
 
-## 🔗 Acesse o Projeto Online - PROJETO NÃO PUBLICADO
+## 🔗 Acesse o Projeto Online
 
-O projeto será publicado em breve no link do GitHub Pages:
-👉 [Visualizar Bikcraft Online](https://JulianaMoita.github.io/bikcraft/)
+Publicado com GitHub Pages:
+👉 [Visualizar Bikcraft Online](https://JulianaMoita.github.io/bikecraft/)
 

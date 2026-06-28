@@ -13,3 +13,11 @@
 @import url("home-css/tecnologia.css");
 @import url("home-css/logos.css");
 @import url("home-css/seguros.css");
+
+/*página seguros - somente pequenas modificações nas seções*/
+
+@import url("paginas-secundarias/pagina-seguros.css");
+
+/*página bicicletas*/
+
+@import url("paginas-secundarias/pagina-bicicletas.css");

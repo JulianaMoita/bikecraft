@@ -1,0 +1,20 @@
+.pagina-seguros h1{
+  margin-bottom: 80px;
+}
+
+.pagina-seguros .tecnologia-componentes{
+  gap: 50px;
+}
+
+.componente-item {
+  margin-bottom: 50px;
+}
+
+.pagina-seguros .slide-conteudo{
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.pagina-seguros .seguro, .tecnologia, .slide{
+  padding: 100px 0;
+}

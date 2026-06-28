@@ -1,0 +1,61 @@
+.pagina-bicicletas .tecnologia{
+  background-color: var(--cor-0);
+  padding: 60px;
+}
+
+.pagina-bicicletas h1{
+  margin-bottom: 0;
+}
+
+/*nao sei o que fazer pra imagem esticar do tamanho do container do conteudo -- REVISAR*/
+
+/*.pagina-bicicletas .tecnologia-imagem {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  height: 500px ;
+}
+
+.pagina-bicicletas .tecnologia-imagem img {
+  width: 100%;
+  height: 100%;
+  border-radius: 4px;
+}*/
+
+.pagina-bicicletas .seguro-card {
+  background-color: var(--cor-0);
+  padding: 40px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 2px solid transparent;
+}
+
+.pagina-bicicletas .seguro-card:hover {
+  transform: none;
+}
+
+.pagina-bicicletas .seguro-card-titulo-box{
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pagina-bicicletas li{
+  background-image: none;
+  margin-left: -30px;
+}
+
+.pagina-bicicletas .componente-item{
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  margin: 0;
+}
+
+.pagina-bicicletas .componente-item h4{
+  font-weight: 500;
+  color: var(--cor-txt-principal);
+  font-size: 1.25rem;
+}

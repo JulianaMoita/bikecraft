@@ -1,0 +1,43 @@
+.footer{
+  background-color: var(--cor-12);
+  padding: 50px 0;
+}
+
+.footer-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(285px, 1fr)); /* Cria colunas responsivas no grid:
+   - Cada coluna tem no mínimo 285px
+   - Pode crescer até ocupar 1fr (fração do espaço)
+   - O navegador ajusta automaticamente o número de colunas que cabem */
+   gap: 40px;
+}
+
+.footer-card{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.footer-subtitulo{
+  color: var(--cor-0);
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 1.175rem; 
+}
+
+.footer-card-lista-box li{
+  color: var(--cor-txt-claro);
+  font-size: 1.1rem;
+  margin-bottom: 8px;
+}
+
+.footer-social-icons{
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+}
+
+.footer-social-icons img{
+  max-width: 80%;
+}
+

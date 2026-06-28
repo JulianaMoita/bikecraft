@@ -81,7 +81,7 @@ img {
 
 /* Tipografia Fluida para Título Principal (h1) */
 h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem); /* Varia de 40px a 64px dependendo da largura da tela */
+  font-size: clamp(2.5rem, 5vw, 4rem); /* Varia de 40px a 64px dependendo da largura da tela - (tam mín, tam ideal, tam máx)*/
   line-height: 1.1;
   font-weight: 700;
 }

@@ -4,6 +4,7 @@
 
 @import url("global.css");
 @import url("menu.css");
+@import url("footer.css");
 
 /* Usando caminhos relativos sem a barra inicial '/' para garantir que 
    funcione tanto em servidores locais quanto abrindo o arquivo direto no PC */

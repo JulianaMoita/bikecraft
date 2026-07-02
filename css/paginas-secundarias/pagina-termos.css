@@ -1,0 +1,15 @@
+.termos-container, .termos-conteudo{
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.termos-conteudo{
+  gap: 10px;
+}
+
+@media (max-width: 768px){
+  .termos-container{
+    padding: 0 30px 40px 30px;
+  }
+}

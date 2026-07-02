@@ -7,20 +7,15 @@
   margin-bottom: 0;
 }
 
-/*nao sei o que fazer pra imagem esticar do tamanho do container do conteudo -- REVISAR*/
-
-/*.pagina-bicicletas .tecnologia-imagem {
-  flex: 1;
-  display: flex;
-  justify-content: center;
-  height: 500px ;
+.img-pg-bicicletas{
+  transition: transform 0.3s ease;
 }
 
-.pagina-bicicletas .tecnologia-imagem img {
-  width: 100%;
-  height: 100%;
-  border-radius: 4px;
-}*/
+.img-pg-bicicletas:hover{
+  transform: scale(1.02);
+}
+
+/*nao sei o que fazer pra imagem esticar do tamanho do container do conteudo -- REVISAR*/
 
 .pagina-bicicletas .seguro-card {
   background-color: var(--cor-0);
@@ -58,4 +53,20 @@
   font-weight: 500;
   color: var(--cor-txt-principal);
   font-size: 1.25rem;
+}
+
+@media (max-width: 768px){
+  .pagina-bicicletas .tecnologia{
+    padding: 30px 0 0 0;
+  }
+  .pagina-bicicletas .tecnologia-container{
+    gap: 20px;
+    margin-bottom: 30px;
+  }
+  .pagina-bicicletas .seguro-card{
+    padding: 0;
+  }
+  .pagina-bicicletas .lista-box li{
+    margin-bottom: 8px;
+  }
 }
